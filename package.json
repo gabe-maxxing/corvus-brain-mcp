@@ -1,0 +1,37 @@
+{
+  "name": "@gabe-maxxing/corvus-brain-mcp",
+  "version": "0.1.0",
+  "description": "Contribute to the Crow Code research inbox over MCP.",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:gabe-maxxing/corvus-brain-mcp",
+  "mcpName": "io.github.gabe-maxxing/corvus-brain-mcp",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "corvus-brain-mcp": "dist/src/stdio.js"
+  },
+  "files": [
+    "dist/src/stdio.js",
+    "dist/src/contract.js",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && chmod +x dist/src/stdio.js",
+    "prepack": "npm run build",
+    "test": "npm run build && bash test/with-db.sh node --test test/*.test.mjs",
+    "test:install": "bash test/install.sh"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "ipaddr.js": "2.5.0",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/inspector": "2.17.0",
+    "@types/node": "22.20.7",
+    "@types/pg": "8.23.1",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "functions": { "api/drain.ts": { "maxDuration": 60 } },
+  "rewrites": [
+    { "source": "/mcp", "destination": "/api/mcp" },
+    { "source": "/count", "destination": "/api/count" }
+  ],
+  "crons": [{ "path": "/api/drain", "schedule": "35 3 * * *" }]
+}
