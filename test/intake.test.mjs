@@ -162,6 +162,20 @@ test('disposable database and real MCP transports', { timeout: 120_000 }, async 
     );
     assert.equal(second.filter((r) => !r.isError).length, 6);
   });
+  await t.test('a failed enqueue rolls back the submission before acknowledgment', async () => {
+    const before = await (await fetch(http.url + '/count')).json();
+    await owner.query(
+      'ALTER TABLE intake.outbox ADD CONSTRAINT fixture_unavailable CHECK (false) NOT VALID',
+    );
+    try {
+      const reply = await writer('192.0.2.201')('brain_dump', args);
+      assert.equal(reply.isError, true);
+      assert.ok(!JSON.stringify(reply).includes('fixture_unavailable'));
+      assert.deepEqual(await (await fetch(http.url + '/count')).json(), before);
+    } finally {
+      await owner.query('ALTER TABLE intake.outbox DROP CONSTRAINT fixture_unavailable');
+    }
+  });
   await t.test('receipt survives ntfy failure, backoff and concurrent recovery', async () => {
     ntfyDown = true;
     const receipt = (await writer('192.0.2.199')('brain_dump', args)).structuredContent;
