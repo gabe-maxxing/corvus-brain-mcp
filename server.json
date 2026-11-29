@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gabe-maxxing/corvus-brain-mcp",
+  "title": "Corvus Brain",
+  "description": "Contribute notes and paper feedback to Crow Code research through a one-way inbox.",
+  "repository": { "url": "https://github.com/gabe-maxxing/corvus-brain-mcp", "source": "github" },
+  "version": "0.1.0",
+  "packages": [{ "registryType": "npm", "registryBaseUrl": "https://registry.npmjs.org", "identifier": "@gabe-maxxing/corvus-brain-mcp", "version": "0.1.0", "transport": { "type": "stdio" } }],
+  "remotes": [{ "type": "streamable-http", "url": "https://mcp.corvus.gent/mcp" }]
+}
